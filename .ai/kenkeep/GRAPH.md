@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:cc1602fb8fcac82ea5733a7dc1fd5170318cd87c14e25724bd03ec35edb1c648'
+nodes_hash: 'sha256:ff42a4ff986fbae7784e709143a7725f65dfbcfdca006d944bcd21a93d25bbb6'
 node_count: 7
 ---
 # kenkeep Graph
@@ -14,7 +14,7 @@ Total nodes: 7
 - **path:** seo/map-seo-and-geo-surfaces-of-the-site.md
 - **tags:** seo, geo, structured-data, metadata
 - **relates_to:** practice-contact-form-uses-netlify-forms, map-site-is-hosted-on-netlify
-- **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:map:0
+- **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:map:0, 7fb3068a-61bb-465d-bcf9-cf191a1f2994:map:0
 
 ## map-site-is-hosted-on-netlify
 
