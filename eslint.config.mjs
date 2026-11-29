@@ -29,6 +29,7 @@ const eslintConfig = defineConfig([
     ".ai/**",
     "playwright-report/**",
     "test-results/**",
+    "coverage/**",
   ]),
 ]);
 

@@ -8,5 +8,11 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      include: ["src/app/**/*.{ts,tsx}"],
+      exclude: ["src/app/**/*.test.{ts,tsx}"],
+      reporter: ["text", "html"],
+    },
   },
 });

@@ -4,39 +4,9 @@ import ContactForm from "./components/ContactForm";
 import FaqSection from "./components/FaqSection";
 import ServicesSection from "./components/ServicesSection";
 import SiteNav from "./components/SiteNav";
+import { clinics, focusAreas } from "./clinics";
 import { faqGroups } from "./faq";
 import { services } from "./services";
-
-const focusAreas = [
-  "Emotional wellness & stress relief",
-  "Sleep disturbances",
-  "Chronic & musculoskeletal pain",
-  "Hormonal imbalances",
-  "Nervous system regulation",
-  "Endocrine system support",
-];
-
-const clinics = [
-  {
-    name: "Coral Cove Wellness Center",
-    street: "26 Ramsgate Lane",
-    city: "Halifax",
-    province: "NS",
-    phone: "902-420-0033",
-    details:
-      "Located at Coral Cove Wellness Center, minutes from the main Coral Clinic in Spryfield.",
-    href: "https://coral.janeapp.com/#/staff_member/9",
-  },
-  {
-    name: "The Lifehouse",
-    street: "1387 Hammonds Plains Road",
-    city: "Hammonds Plains",
-    province: "NS",
-    phone: "902-446-4030",
-    details: "Located in Hammonds Plains, minutes from Bedford, Tantallon, and Lower Sackville.",
-    href: "https://thelifehousehammondsplains.janeapp.com/#/staff_member/11",
-  },
-];
 
 const siteUrl = "https://corilucas.ca";
 const ids = {
