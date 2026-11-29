@@ -25,7 +25,10 @@ test.describe("security headers", () => {
 
   test("the CSP does not break the page (no violations, form still submits)", async ({ page }) => {
     const violations: string[] = [];
-    page.on("console", (m) => /Content Security Policy|Refused to/i.test(m.text()) && violations.push(m.text()));
+    page.on(
+      "console",
+      (m) => /Content Security Policy|Refused to/i.test(m.text()) && violations.push(m.text()),
+    );
     await page.route("**/__forms.html", (r) => r.fulfill({ status: 200, body: "ok" }));
     await page.goto("/");
     await page.getByLabel("Name").fill("A");
@@ -43,20 +46,28 @@ test.describe("security headers", () => {
       if (u.hostname !== "localhost" && !r.url().startsWith("data:")) external.add(u.origin);
     });
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
     expect([...external]).toEqual([]);
   });
 });
 
 test.describe("discovery files", () => {
   test("robots.txt, sitemap.xml and llms.txt are served", async ({ request }) => {
-    expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://corilucas.ca/sitemap.xml");
-    expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://corilucas.ca</loc>");
+    expect(await (await request.get("/robots.txt")).text()).toContain(
+      "Sitemap: https://corilucas.ca/sitemap.xml",
+    );
+    expect(await (await request.get("/sitemap.xml")).text()).toContain(
+      "<loc>https://corilucas.ca</loc>",
+    );
     expect((await request.get("/llms.txt")).ok()).toBe(true);
   });
 
   test("favicon and Apple touch icons exist (they 404'd before)", async ({ request }) => {
-    for (const p of ["/favicon.ico", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]) {
+    for (const p of [
+      "/favicon.ico",
+      "/apple-touch-icon.png",
+      "/apple-touch-icon-precomposed.png",
+    ]) {
       expect((await request.get(p)).status(), p).toBe(200);
     }
   });

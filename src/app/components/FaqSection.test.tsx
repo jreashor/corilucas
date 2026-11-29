@@ -17,7 +17,9 @@ describe("FaqSection", () => {
 
   it("puts all accordions in one exclusive group", () => {
     const { container } = render(<FaqSection groups={faqGroups} />);
-    const names = new Set([...container.querySelectorAll("details")].map((d) => d.getAttribute("name")));
+    const names = new Set(
+      [...container.querySelectorAll("details")].map((d) => d.getAttribute("name")),
+    );
     expect(names).toEqual(new Set(["faq"]));
   });
 

@@ -55,12 +55,9 @@ export default function ContactForm() {
 
   if (status === "ok") {
     return (
-      <div
-        role="status"
-        className="bg-background rounded-2xl p-8 border border-border text-center"
-      >
-        <h3 className="text-xl font-medium mb-2">Thank you!</h3>
-        <p className="text-foreground/70 leading-relaxed">
+      <div role="status" className="rounded-2xl border border-border bg-background p-8 text-center">
+        <h3 className="mb-2 text-xl font-medium">Thank you!</h3>
+        <p className="leading-relaxed text-foreground/70">
           {sentTopic === "testimonial"
             ? "Your testimonial has been received. Cori reviews every submission personally before anything is published."
             : "Your message has been sent. Cori will get back to you by email as soon as she can."}
@@ -80,7 +77,7 @@ export default function ContactForm() {
     <form
       name={FORM_NAME}
       onSubmit={handleSubmit}
-      className="bg-background rounded-2xl p-8 border border-border flex flex-col gap-6"
+      className="flex flex-col gap-6 rounded-2xl border border-border bg-background p-8"
     >
       <input type="hidden" name="form-name" value={FORM_NAME} />
       {/* Honeypot: hidden from people, bots tend to fill it in. */}
@@ -91,7 +88,7 @@ export default function ContactForm() {
         </label>
       </p>
 
-      <div className="grid sm:grid-cols-2 gap-6">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className={labelClass}>
             Name
@@ -141,24 +138,28 @@ export default function ContactForm() {
 
       {isTestimonial && (
         <div
-          className="rounded-xl bg-sage-light border border-sage/30 p-5 flex flex-col gap-4"
+          className="flex flex-col gap-4 rounded-xl border border-sage/30 bg-sage-light p-5"
           aria-live="polite"
         >
-          <p className="text-sm text-foreground/75 leading-relaxed">
+          <p className="text-sm leading-relaxed text-foreground/75">
             Thank you for sharing your experience. Testimonials submitted here{" "}
             <strong className="font-medium text-foreground">
               may be published on corilucas.ca
             </strong>
-            . Cori reviews every submission before anything appears on the site, and you can
-            ask for it to be edited or removed at any time by sending a message through this
-            form.
+            . Cori reviews every submission before anything appears on the site, and you can ask for
+            it to be edited or removed at any time by sending a message through this form.
           </p>
 
           <div>
             <label htmlFor="contact-credit" className={labelClass}>
               If published, how should you be credited?
             </label>
-            <select id="contact-credit" name="credit-as" className={inputClass} defaultValue="first-name">
+            <select
+              id="contact-credit"
+              name="credit-as"
+              className={inputClass}
+              defaultValue="first-name"
+            >
               <option value="first-name">First name only</option>
               <option value="full-name">Full name</option>
               <option value="initials">Initials</option>
@@ -166,7 +167,7 @@ export default function ContactForm() {
             </select>
           </div>
 
-          <label className="flex items-start gap-3 text-sm text-foreground/80 leading-relaxed cursor-pointer">
+          <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-foreground/80">
             <input
               name="publish-consent"
               type="checkbox"
@@ -210,7 +211,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "pending"}
-        className="self-start bg-sage text-white font-medium px-8 py-3 rounded-full hover:bg-sage-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="self-start rounded-full bg-sage px-8 py-3 font-medium text-white transition-colors hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "pending" ? "Sending…" : isTestimonial ? "Submit Testimonial" : "Send Message"}
       </button>

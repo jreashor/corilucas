@@ -18,11 +18,12 @@ Other scripts:
 ```bash
 pnpm build   # production build
 pnpm start   # serve the production build
-pnpm lint    # ESLint
+pnpm lint    # ESLint (zero warnings allowed)
+pnpm format  # Prettier: rewrite files (pnpm format:check only checks)
 pnpm typecheck  # tsc --noEmit
 pnpm test    # Vitest unit tests
 pnpm test:e2e   # Playwright against a production build (desktop + mobile)
-pnpm check   # lint + typecheck + unit tests
+pnpm check   # lint + format check + typecheck + unit tests
 ```
 
 ## Testing
@@ -31,6 +32,10 @@ pnpm check   # lint + typecheck + unit tests
 - **End-to-end tests** (Playwright, `e2e/`) build the site, serve it with `next start` and check what visitors and crawlers get: sections and links, the FAQ accordion, the contact form's Netlify payload, JSON-LD validity, that the FAQ text equals its schema, that phone numbers agree between the page, the schema and `public/llms.txt`, security headers, and axe accessibility checks. First run: `pnpm exec playwright install chromium`.
 - GitHub Actions (`.github/workflows/ci.yml`) runs `pnpm audit`, lint, typecheck and both test suites on every push and pull request. Dependabot opens weekly update PRs.
 - Known gap: axe's `color-contrast` rule is switched off in `e2e/site.spec.ts` until the palette passes WCAG AA.
+
+## Code style
+
+ESLint (`eslint.config.mjs`) uses Next's `core-web-vitals` and TypeScript rules plus a few strict extras, and the Playwright plugin for `e2e/`. Prettier (`.prettierrc.json`) owns formatting and sorts Tailwind classes; `eslint-config-prettier` keeps the two from clashing. Run `pnpm format` before committing; CI fails on lint warnings or unformatted files.
 
 ## Security
 

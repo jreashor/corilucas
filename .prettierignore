@@ -1,0 +1,11 @@
+.next
+.ai
+.claude
+node_modules
+pnpm-lock.yaml
+playwright-report
+test-results
+public
+next-env.d.ts
+AGENTS.md
+CLAUDE.md
