@@ -1,11 +1,11 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:a64df024c359971f2b139a262ed7b8130eac46eee62b611919029f20f0af13d6'
-node_count: 9
+nodes_hash: 'sha256:4549d8064d6f24ff9954bacbe963bfdd56e5dc473241c983602d6238da24790c'
+node_count: 11
 ---
 # kenkeep Graph
 
-Total nodes: 9
+Total nodes: 11
 
 ## map-seo-and-geo-surfaces-of-the-site
 
@@ -40,6 +40,15 @@ Total nodes: 9
 - **tags:** forms, netlify, contact, testimonials
 - **relates_to:** map-site-is-hosted-on-netlify
 
+## practice-do-not-propose-bing-webmaster-tools-or-hours-and-pricing-schema
+
+- **kind:** practice
+- **title:** Do not propose Bing Webmaster Tools or hours and pricing schema
+- **path:** seo/practice-do-not-propose-bing-webmaster-tools-or-hours-and-pricing-schema.md
+- **tags:** seo, owner-decisions
+- **relates_to:** map-seo-and-geo-surfaces-of-the-site
+- **derived_from:** 14895f98-7587-43e9-8625-7c788a64396e:practice:0
+
 ## practice-faq-answers-come-from-the-owner-and-ship-with-matching-faqpage-schema
 
 - **kind:** practice
@@ -55,6 +64,15 @@ Total nodes: 9
 - **path:** design/practice-site-images-must-be-cc0-or-public-domain.md
 - **tags:** images, licensing, design
 - **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:practice:1
+
+## practice-tests-sit-beside-the-code-and-ci-is-manual-only-so-run-the-checks-locally
+
+- **kind:** practice
+- **title:** Tests sit beside the code and CI is manual-only, so run the checks locally
+- **path:** netlify/practice-tests-sit-beside-the-code-and-ci-is-manual-only-so-run-the-checks-locally.md
+- **tags:** testing, ci, workflow
+- **relates_to:** practice-verified-work-merges-straight-to-main-without-preview-deploys, map-seo-and-geo-surfaces-of-the-site
+- **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:practice:0
 
 ## practice-text-over-images-must-meet-wcag-aa-contrast
 
