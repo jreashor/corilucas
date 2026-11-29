@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Cori Lucas" }],
   metadataBase: new URL("https://corilucas.ca"),
   alternates: { canonical: "/" },
+  verification: {
+    google: "HVOv-1DYAJ4koULPc2D30b0vhLb0ZEKY7TNqkmnPg3g",
+  },
   openGraph: {
     title: "Cori Lucas R.Ac — Registered Acupuncturist",
     description:
