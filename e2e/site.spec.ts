@@ -20,12 +20,16 @@ test.describe("page", () => {
 
   test("every internal anchor and image resolves", async ({ page, request }) => {
     await page.goto("/");
-    const hrefs = await page.locator('a[href^="#"]').evaluateAll((as) =>
-      as.map((a) => a.getAttribute("href")!).filter((h) => h.length > 1),
-    );
+    const hrefs = await page
+      .locator('a[href^="#"]')
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")!).filter((h) => h.length > 1));
     for (const h of new Set(hrefs)) await expect(page.locator(h)).toBeAttached();
 
-    const imgs = await page.locator("img").evaluateAll((is) => is.map((i) => (i as HTMLImageElement).currentSrc || i.getAttribute("src")!));
+    const imgs = await page
+      .locator("img")
+      .evaluateAll((is) =>
+        is.map((i) => (i as HTMLImageElement).currentSrc || i.getAttribute("src")!),
+      );
     for (const src of new Set(imgs)) expect((await request.get(src)).ok(), src).toBe(true);
   });
 
@@ -39,16 +43,55 @@ test.describe("page", () => {
 
   test("external links open safely", async ({ page }) => {
     await page.goto("/");
-    const bad = await page.locator('a[target="_blank"]').evaluateAll((as) =>
-      as.filter((a) => !/noopener/.test(a.getAttribute("rel") ?? "")).map((a) => a.getAttribute("href")),
-    );
+    const bad = await page
+      .locator('a[target="_blank"]')
+      .evaluateAll((as) =>
+        as
+          .filter((a) => !/noopener/.test(a.getAttribute("rel") ?? ""))
+          .map((a) => a.getAttribute("href")),
+      );
     expect(bad).toEqual([]);
   });
 
   test("has no automatically detectable accessibility violations", async ({ page }) => {
     await page.goto("/");
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+  });
+});
+
+test.describe("navigation", () => {
+  test("highlights the section in view and follows clicks", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(nav.locator("[aria-current]")).toHaveCount(0); // hero: nothing active
+
+    for (const [label, id] of [
+      ["About", "about"],
+      ["Services", "services"],
+      ["Book", "booking"],
+      ["FAQ", "faq"],
+      ["Contact", "contact"],
+    ]) {
+      await nav.getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      await expect(nav.locator("[aria-current]")).toHaveText(label);
+      await expect(nav.locator("[aria-current]")).toHaveCount(1);
+    }
+  });
+
+  test("updates as the page is scrolled", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await page.locator("#services").scrollIntoViewIfNeeded();
+    await page.evaluate(() =>
+      window.scrollTo(0, document.getElementById("services")!.offsetTop - 60),
+    );
+    await expect(nav.locator("[aria-current]")).toHaveText("Services");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(nav.locator("[aria-current]")).toHaveCount(0);
   });
 });
 
@@ -61,7 +104,7 @@ test.describe("FAQ", () => {
     await details.nth(1).locator("summary").click();
     await expect(details.nth(1)).toHaveAttribute("open", "");
     await expect(details.nth(0)).not.toHaveAttribute("open", "");
-    expect(await page.locator("#faq details[open]").count()).toBe(1);
+    await expect(page.locator("#faq details[open]")).toHaveCount(1);
   });
 
   test("visible FAQ text equals the FAQPage schema word for word", async ({ page }) => {
@@ -70,9 +113,14 @@ test.describe("FAQ", () => {
     const schema = (faq.mainEntity as { name: string; acceptedAnswer: { text: string } }[]).map(
       (q) => [q.name, q.acceptedAnswer.text],
     );
-    const visible = await page.locator("#faq details").evaluateAll((ds) =>
-      ds.map((d) => [d.querySelector("summary span")!.textContent!, d.querySelector("p")!.textContent!]),
-    );
+    const visible = await page
+      .locator("#faq details")
+      .evaluateAll((ds) =>
+        ds.map((d) => [
+          d.querySelector("summary span")!.textContent!,
+          d.querySelector("p")!.textContent!,
+        ]),
+      );
     expect(visible).toEqual(schema);
   });
 });
@@ -89,7 +137,10 @@ test.describe("structured data", () => {
     for (const r of refs) expect(ids, `dangling reference ${r}`).toContain(r);
 
     for (const t of ["WebSite", "WebPage", "Person", "FAQPage"]) {
-      expect(graph.some((n) => hasType(n, t)), t).toBe(true);
+      expect(
+        graph.some((n) => hasType(n, t)),
+        t,
+      ).toBe(true);
     }
   });
 
@@ -143,14 +194,23 @@ test.describe("contact form", () => {
     await page.goto("/#contact");
     await page.getByLabel("What is this about?").selectOption("testimonial");
     await expect(page.getByLabel(/I understand this testimonial may be published/)).toBeVisible();
-    await expect(page.getByLabel(/I understand this testimonial may be published/)).toHaveAttribute("required", "");
+    await expect(page.getByLabel(/I understand this testimonial may be published/)).toHaveAttribute(
+      "required",
+      "",
+    );
   });
 
   test("form field names match the static Netlify declaration", async ({ page }) => {
     await page.goto("/#contact");
     await page.getByLabel("What is this about?").selectOption("testimonial");
-    const live = await page.locator("#contact form [name]").evaluateAll((els) => els.map((e) => e.getAttribute("name")!));
-    const declared = [...readFileSync("public/__forms.html", "utf8").matchAll(/<(?:input|textarea)[^>]*name="([^"]+)"/g)].map((m) => m[1]);
+    const live = await page
+      .locator("#contact form [name]")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("name")!));
+    const declared = [
+      ...readFileSync("public/__forms.html", "utf8").matchAll(
+        /<(?:input|textarea)[^>]*name="([^"]+)"/g,
+      ),
+    ].map((m) => m[1]);
     expect([...new Set(live)].sort()).toEqual([...new Set(declared)].sort());
   });
 });

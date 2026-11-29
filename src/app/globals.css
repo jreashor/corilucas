@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAF7F2;
-  --foreground: #2C2C2C;
-  --sage: #55795B;
-  --sage-dark: #3F5A44;
-  --sage-light: #EBF0EB;
-  --warm-gray: #6F6A64;
-  --border: #E0DBD5;
+  --background: #faf7f2;
+  --foreground: #2c2c2c;
+  --sage: #55795b;
+  --sage-dark: #3f5a44;
+  --sage-light: #ebf0eb;
+  --warm-gray: #6f6a64;
+  --border: #e0dbd5;
   --nav: #cad2c5;
 }
 
@@ -30,4 +30,9 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Keep anchored sections clear of the 80px sticky nav. */
+section[id] {
+  scroll-margin-top: 80px;
 }
