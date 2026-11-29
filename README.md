@@ -61,6 +61,10 @@ The site is hosted on [Netlify](https://www.netlify.com) at [corilucas.ca](https
 
 The contact form posts to Netlify Forms. `public/__forms.html` declares the form so Netlify can detect it at build time, and its field names must stay in sync with `src/app/components/ContactForm.tsx`. Form detection must be enabled in the Netlify dashboard, and submissions appear there under Forms.
 
+## License
+
+Copyright © 2026 Cori Lucas. All rights reserved. This source is public for viewing and demonstration only; copying, reuse and AI training are not permitted. See [`LICENSE`](LICENSE).
+
 ## Project knowledge
 
 Conventions and context for working on this repo are kept in [`.ai/kenkeep/`](.ai/kenkeep/ENTRY.md), a small knowledge base used by AI coding agents (see `AGENTS.md`).
