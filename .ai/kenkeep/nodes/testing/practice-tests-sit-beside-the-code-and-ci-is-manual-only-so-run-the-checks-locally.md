@@ -24,7 +24,7 @@ Unit tests are colocated with the code they cover (`Component.test.tsx` beside `
 <!-- kk:related:start -->
 # Related
 
-- Related: [practice-verified-work-merges-straight-to-main-without-preview-deploys](practice-verified-work-merges-straight-to-main-without-preview-deploys.md)
+- Related: [practice-verified-work-merges-straight-to-main-without-preview-deploys](../netlify/practice-verified-work-merges-straight-to-main-without-preview-deploys.md)
 - Related: [map-seo-and-geo-surfaces-of-the-site](../seo/map-seo-and-geo-surfaces-of-the-site.md)
 <!-- kk:related:end -->
 

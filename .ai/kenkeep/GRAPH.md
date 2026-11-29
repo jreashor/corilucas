@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:4549d8064d6f24ff9954bacbe963bfdd56e5dc473241c983602d6238da24790c'
+nodes_hash: 'sha256:41d67ea3e6ecbe66e281d94dc8aae85df5cb05bbf61ca090340525323e5e2c34'
 node_count: 11
 ---
 # kenkeep Graph
@@ -69,7 +69,7 @@ Total nodes: 11
 
 - **kind:** practice
 - **title:** Tests sit beside the code and CI is manual-only, so run the checks locally
-- **path:** netlify/practice-tests-sit-beside-the-code-and-ci-is-manual-only-so-run-the-checks-locally.md
+- **path:** testing/practice-tests-sit-beside-the-code-and-ci-is-manual-only-so-run-the-checks-locally.md
 - **tags:** testing, ci, workflow
 - **relates_to:** practice-verified-work-merges-straight-to-main-without-preview-deploys, map-seo-and-geo-surfaces-of-the-site
 - **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:practice:0

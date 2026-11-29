@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:4549d8064d6f24ff9954bacbe963bfdd56e5dc473241c983602d6238da24790c'
+nodes_hash: 'sha256:41d67ea3e6ecbe66e281d94dc8aae85df5cb05bbf61ca090340525323e5e2c34'
 node_count: 11
 ---
 # kenkeep
@@ -11,3 +11,4 @@ node_count: 11
 - Load [`design/`](nodes/design/index.md) for more information on visual design rules for site imagery and text legibility; read when adding images or styling text over photos.
 - Load [`netlify/`](nodes/netlify/index.md) for more information on how the site is hosted and deployed on Netlify and how the contact form is received; read before changing hosting, deployment flow or the contact form.
 - Load [`seo/`](nodes/seo/index.md) for more information on where search and AI-discovery files and structured data live; read before changing robots, sitemap, llms.txt, metadata or schema.org JSON-LD.
+- Load [`testing/`](nodes/testing/index.md) for more information on how tests are organised and which checks to run before pushing; read before adding tests, changing CI or pushing.

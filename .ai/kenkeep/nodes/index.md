@@ -11,6 +11,7 @@ okf_version: '0.1'
 - Load [`design/`](design/index.md) for more information on visual design rules for site imagery and text legibility; read when adding images or styling text over photos.
 - Load [`netlify/`](netlify/index.md) for more information on how the site is hosted and deployed on Netlify and how the contact form is received; read before changing hosting, deployment flow or the contact form.
 - Load [`seo/`](seo/index.md) for more information on where search and AI-discovery files and structured data live; read before changing robots, sitemap, llms.txt, metadata or schema.org JSON-LD.
+- Load [`testing/`](testing/index.md) for more information on how tests are organised and which checks to run before pushing; read before adding tests, changing CI or pushing.
 
 ## Conventions (how we build)
 _None yet._
