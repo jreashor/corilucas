@@ -8,9 +8,9 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Cori Lucas R.Ac — Registered Acupuncturist | Halifax & Hammonds Plains, NS",
+  title: "Cori Lucas R.Ac | Acupuncture in Halifax & Hammonds Plains, NS",
   description:
-    "Cori Lucas is a Registered Acupuncturist (ATCMANS) offering acupuncture, gua sha, fire cupping, acupressure, and tuina massage in Halifax and Hammonds Plains, Nova Scotia.",
+    "Cori Lucas, R.Ac, offers acupuncture, gua sha, fire cupping, acupressure and tuina in Halifax and Hammonds Plains, Nova Scotia. ATCMANS member.",
   keywords: [
     "acupuncture",
     "acupuncturist",

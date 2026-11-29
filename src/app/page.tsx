@@ -92,9 +92,10 @@ const jsonLd = {
       "@type": "WebPage",
       "@id": ids.webpage,
       "url": siteUrl,
-      "name": "Cori Lucas R.Ac — Registered Acupuncturist | Halifax & Hammonds Plains, NS",
+      "name": "Cori Lucas R.Ac | Acupuncture in Halifax & Hammonds Plains, NS",
       "inLanguage": "en-CA",
       "isPartOf": { "@id": ids.website },
+      "hasPart": { "@id": ids.faq },
       "about": { "@id": ids.practice },
       "primaryImageOfPage": `${siteUrl}/images/cori.png`,
     },
@@ -109,7 +110,7 @@ const jsonLd = {
         "Registered Acupuncturist holding a 2200-hour certification from the College of Acupuncture and Traditional Chinese Medicine in Bedford, Nova Scotia, and a member of ATCMANS.",
       "hasCredential": {
         "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "Professional License",
+        "credentialCategory": "Certification",
         "recognizedBy": {
           "@type": "Organization",
           "name": "Acupuncture & Traditional Chinese Medicine Association of Nova Scotia",
@@ -229,7 +230,10 @@ export default function Home() {
               <p className="text-sage-light text-sm uppercase tracking-widest mb-2">
                 Registered Acupuncturist · ATCMANS
               </p>
-              <h1 className="text-5xl font-normal mb-8">Cori Lucas R.Ac</h1>
+              <h1 className="text-5xl font-normal mb-3">Cori Lucas R.Ac</h1>
+              <p className="text-white/90 text-xl mb-8">
+                Acupuncture in Halifax and Hammonds Plains, Nova Scotia
+              </p>
               <div className="flex flex-col md:flex-row items-start md:items-center gap-10 md:gap-16">
                 <div className="shrink-0">
                   <Image
