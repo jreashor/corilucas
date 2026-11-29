@@ -144,6 +144,17 @@ test.describe("structured data", () => {
     }
   });
 
+  test("booking links on the page appear in llms.txt", async ({ page }) => {
+    await page.goto("/");
+    const llms = readFileSync("public/llms.txt", "utf8");
+    const hrefs = await page
+      .locator("#booking")
+      .getByRole("link", { name: /Book an appointment/ })
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+    expect(hrefs).toHaveLength(2);
+    for (const href of hrefs) expect(llms, `llms.txt is missing ${href}`).toContain(href);
+  });
+
   test("clinic phone numbers match the visible page and llms.txt", async ({ page }) => {
     await page.goto("/");
     const llms = readFileSync("public/llms.txt", "utf8");

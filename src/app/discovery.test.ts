@@ -1,6 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import robots from "./robots";
+import { services } from "./services";
 import sitemap from "./sitemap";
+
+const llms = readFileSync("public/llms.txt", "utf8");
 
 describe("crawler files", () => {
   it("robots allows the site, hides the form stub and points at the sitemap", () => {
@@ -13,5 +17,29 @@ describe("crawler files", () => {
     const [entry] = sitemap();
     expect(entry.url).toBe("https://corilucas.ca");
     expect(entry.lastModified).toBeDefined();
+  });
+});
+
+describe("llms.txt", () => {
+  it("follows the llms.txt shape: an H1, then a blockquote summary", () => {
+    const [h1, , summary] = llms.split("\n");
+    expect(h1).toMatch(/^# \S/);
+    expect(summary).toMatch(/^> \S/);
+  });
+
+  it("lists every service from services.ts", () => {
+    for (const { name } of services) {
+      expect(llms.toLowerCase(), `llms.txt is missing "${name}"`).toContain(name.toLowerCase());
+    }
+  });
+
+  it("uses the full association name and only https links on the canonical host", () => {
+    expect(llms).toContain("Acupuncture & Traditional Chinese Medicine Association of Nova Scotia");
+    const urls = [...llms.matchAll(/\]\((\S+?)\)/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(url).toMatch(/^https:\/\//);
+    for (const url of urls.filter((u) => u.includes("corilucas"))) {
+      expect(url).toMatch(/^https:\/\/corilucas\.ca\//);
+    }
   });
 });
