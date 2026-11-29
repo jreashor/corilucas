@@ -1,11 +1,11 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:ff42a4ff986fbae7784e709143a7725f65dfbcfdca006d944bcd21a93d25bbb6'
-node_count: 7
+nodes_hash: 'sha256:a64df024c359971f2b139a262ed7b8130eac46eee62b611919029f20f0af13d6'
+node_count: 9
 ---
 # kenkeep Graph
 
-Total nodes: 7
+Total nodes: 9
 
 ## map-seo-and-geo-surfaces-of-the-site
 
@@ -22,6 +22,15 @@ Total nodes: 7
 - **title:** Site is hosted on Netlify at corilucas.ca
 - **path:** netlify/map-site-is-hosted-on-netlify.md
 - **tags:** hosting, deployment, netlify, dns
+
+## practice-all-text-must-pass-axe-wcag-aa-contrast-against-the-palette-tokens
+
+- **kind:** practice
+- **title:** All text must pass axe WCAG AA contrast against the palette tokens
+- **path:** design/practice-all-text-must-pass-axe-wcag-aa-contrast-against-the-palette-tokens.md
+- **tags:** accessibility, contrast, design, palette
+- **relates_to:** practice-text-over-images-must-meet-wcag-aa-contrast
+- **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:practice:1
 
 ## practice-contact-form-uses-netlify-forms
 
@@ -53,6 +62,15 @@ Total nodes: 7
 - **title:** Text over images must meet WCAG AA contrast
 - **path:** design/practice-text-over-images-must-meet-wcag-aa-contrast.md
 - **tags:** accessibility, contrast, design, hero
+- **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:practice:0
+
+## practice-third-party-scripts-fonts-and-embeds-need-a-csp-update-in-next-config-ts
+
+- **kind:** practice
+- **title:** Third-party scripts, fonts and embeds need a CSP update in next.config.ts
+- **path:** netlify/practice-third-party-scripts-fonts-and-embeds-need-a-csp-update-in-next-config-ts.md
+- **tags:** security, csp, headers, netlify
+- **relates_to:** map-site-is-hosted-on-netlify
 - **derived_from:** 5d216fca-f4a2-4fe8-9211-b6e4743dfb77:practice:0
 
 ## practice-verified-work-merges-straight-to-main-without-preview-deploys
