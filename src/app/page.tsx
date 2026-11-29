@@ -247,7 +247,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="text-xl text-white/90 max-w-xl leading-relaxed mb-10">
-                    Holistic acupuncture and Traditional Chinese Medicine — supporting your body&apos;s
+                    Holistic acupuncture and Traditional Chinese Medicine — Supporting your body&apos;s
                     natural ability to heal, restore balance, and maintain long-term wellness.
                   </p>
                   <a
