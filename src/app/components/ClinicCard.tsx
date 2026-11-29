@@ -20,7 +20,7 @@ export default function ClinicCard({ clinic }: { clinic: Clinic }) {
           {clinic.street}<br />{clinic.city}, {clinic.province}
         </address>
       </div>
-      <p className="text-foreground/60 text-sm leading-relaxed">{clinic.details}</p>
+      <p className="text-foreground/70 text-sm leading-relaxed">{clinic.details}</p>
       <a
         href={clinic.href}
         target="_blank"
@@ -30,7 +30,7 @@ export default function ClinicCard({ clinic }: { clinic: Clinic }) {
       >
         Book Now
       </a>
-      <p className="text-center text-sm text-foreground/60">
+      <p className="text-center text-sm text-foreground/70">
         or call{" "}
         <a
           href={`tel:+1${clinic.phone.replace(/-/g, "")}`}

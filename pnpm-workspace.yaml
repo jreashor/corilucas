@@ -1,1 +1,6 @@
-dangerouslyAllowAllBuilds: true
+# Only these packages may run install scripts; anything new must be added on purpose.
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+overrides:
+  brace-expansion@<1.1.21: "^1.1.21"

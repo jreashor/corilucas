@@ -185,7 +185,8 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // "<" is escaped so no string in the data can close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <div className="min-h-screen">
@@ -328,7 +329,7 @@ export default function Home() {
                   <li key={service.name}>
                     <article className="bg-background rounded-2xl p-7 shadow-sm h-full">
                       <h3 className="font-medium text-lg mb-3">{service.name}</h3>
-                      <p className="text-foreground/65 leading-relaxed text-sm">
+                      <p className="text-foreground/70 leading-relaxed text-sm">
                         {service.description}
                       </p>
                     </article>
@@ -348,10 +349,10 @@ export default function Home() {
               <h2 id="booking-heading" className="text-3xl font-bold mb-3 text-sage-dark">
                 Book an Appointment
               </h2>
-              <p className="text-foreground/60 mb-2">
+              <p className="text-foreground/70 mb-2">
                 Cori practices at two locations. Select a clinic to book online through Jane.
               </p>
-              <p className="text-sm text-foreground/60 mb-10">
+              <p className="text-sm text-foreground/70 mb-10">
                 Receipts provided for insurance claims.
               </p>
               <ul className="grid sm:grid-cols-2 gap-6 list-none" role="list">
@@ -375,7 +376,7 @@ export default function Home() {
               <h2 id="contact-heading" className="text-3xl font-bold mb-3 text-sage-dark">
                 Get in Touch
               </h2>
-              <p className="text-foreground/60 mb-10 max-w-2xl">
+              <p className="text-foreground/70 mb-10 max-w-2xl">
                 Have a question before booking, or want to share how acupuncture has helped you?
                 Send Cori a message below. Testimonials are always welcome and may be featured on
                 this site with your permission.
@@ -390,7 +391,7 @@ export default function Home() {
         {/* Footer */}
         <footer
           role="contentinfo"
-          className="bg-[#cad2c5] text-foreground/60 py-8 px-6 text-sm text-center"
+          className="bg-[#cad2c5] text-foreground/75 py-8 px-6 text-sm text-center"
         >
           <p>© {new Date().getFullYear()} Cori Lucas · Registered Acupuncturist · ATCMANS</p>
         </footer>

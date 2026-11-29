@@ -19,7 +19,22 @@ Other scripts:
 pnpm build   # production build
 pnpm start   # serve the production build
 pnpm lint    # ESLint
+pnpm typecheck  # tsc --noEmit
+pnpm test    # Vitest unit tests
+pnpm test:e2e   # Playwright against a production build (desktop + mobile)
+pnpm check   # lint + typecheck + unit tests
 ```
+
+## Testing
+
+- **Unit tests** (Vitest, `src/**/*.test.ts(x)`) cover the FAQ data, `FaqSection`, `ClinicCard`, `robots` and `sitemap`.
+- **End-to-end tests** (Playwright, `e2e/`) build the site, serve it with `next start` and check what visitors and crawlers get: sections and links, the FAQ accordion, the contact form's Netlify payload, JSON-LD validity, that the FAQ text equals its schema, that phone numbers agree between the page, the schema and `public/llms.txt`, security headers, and axe accessibility checks. First run: `pnpm exec playwright install chromium`.
+- GitHub Actions (`.github/workflows/ci.yml`) runs `pnpm audit`, lint, typecheck and both test suites on every push and pull request. Dependabot opens weekly update PRs.
+- Known gap: axe's `color-contrast` rule is switched off in `e2e/site.spec.ts` until the palette passes WCAG AA.
+
+## Security
+
+Headers (CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are set in `next.config.ts`. The CSP allows inline scripts because the site is static and Next injects inline bootstrap scripts; adding any third-party script, font or embed means updating the CSP, and the e2e tests will fail until you do. Only `sharp` and `unrs-resolver` may run install scripts (`pnpm-workspace.yaml`).
 
 ## Project layout
 
